@@ -119,9 +119,10 @@ export const cmsFieldContract: Record<string, FieldShape> = {
 		band: { label: 'string', title: 'string', description: 'text', image: 'image', imageAlt: 'string' },
 		funding: {
 			programs: {
-				msc: { label: 'string', yearlyAllowance: 'number' },
-				phd: { label: 'string', yearlyAllowance: 'number' }
+				msc: { label: 'string', yearlyAllowance: 'number', tuitionDomestic: 'number', tuitionInternational: 'number' },
+				phd: { label: 'string', yearlyAllowance: 'number', tuitionDomestic: 'number', tuitionInternational: 'number' }
 			},
+			uhip: 'number',
 			otherMoneyHint: 'text'
 		},
 		home: {

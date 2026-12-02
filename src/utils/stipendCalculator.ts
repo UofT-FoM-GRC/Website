@@ -41,7 +41,16 @@ export interface CalculatorHome {
 /** Everything the browser needs, built from the site editor's data file at build time. */
 export interface CalculatorConfig {
 	academicYear: string
-	programs: { id: ProgramId; label: string; yearly: number; monthly: number }[]
+	programs: {
+		id: ProgramId
+		label: string
+		yearly: number
+		monthly: number
+		tuitionDomestic: number
+		tuitionInternational: number
+	}[]
+	/** Yearly UHIP fee for international students. Like tuition, it is named in the hint but not counted. */
+	uhip: number
 	campuses: { id: CampusId; label: string }[]
 	startCampus: CampusId
 	homes: CalculatorHome[]
@@ -167,7 +176,16 @@ export const rentHint = (config: CalculatorConfig, home: HomeId | '', campus: Ca
 export const allowanceHint = (config: CalculatorConfig, program: ProgramId | '') => {
 	const chosen = config.programs.find(({ id }) => id === program)
 	if (!chosen) return 'Pick your program to fill this in.'
-	return `${config.academicYear} ${chosen.label} living allowance, ${formatExact(chosen.yearly)} a year, divided by 12. Change it if your funding letter says something different.`
+	const fees =
+		chosen.tuitionDomestic === chosen.tuitionInternational
+			? formatExact(chosen.tuitionDomestic)
+			: `${formatExact(chosen.tuitionDomestic)} domestic, ${formatExact(chosen.tuitionInternational)} international`
+	return [
+		`${config.academicYear} ${chosen.label} living allowance, ${formatExact(chosen.yearly)} a year, divided by 12.`,
+		`Your funding letter shows a bigger total because it also includes tuition and fees (${fees}), plus UHIP (${formatExact(config.uhip)}) for international students.`,
+		"That part goes straight to U of T, so it isn't counted here.",
+		'Change this if your letter shows a different living allowance.'
+	].join(' ')
 }
 
 export interface CalculatorState {

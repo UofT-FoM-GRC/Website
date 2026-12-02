@@ -41,14 +41,14 @@ On the Blog page, each current post appears under its **Blog Page Topic**. Ended
 This area holds every number behind the calculator at `/resources/stipend-calculator/`. Sentences on the page that contain a number are put together from these fields, so change a number here and nowhere else.
 
 - **Academic Year** and **Last Checked** appear under the result. **Page Heading** is the photo band.
-- **Step 1: Funding:** the MSc and PhD **Living Allowance Each Year** from the Harmonized Base Funding Agreement. The page divides each by 12.
+- **Step 1: Funding:** the MSc and PhD **Living Allowance Each Year** from the Harmonized Base Funding Agreement. The page divides each by 12. The domestic and international **Tuition and Fees Each Year** and **UHIP Each Year** come from the same agreement. They are not counted, because they go straight to U of T, but the hint under the living allowance names them so students can match the total in their funding letter.
 - **Step 2: Home:** the campus picked when the page opens, and, for each of the four fixed types of home, the **Typical Rent Near Each Campus** (the Housing Finder column of U of T's Rental costs page) and the optional **Comparison Rent Near Each Campus** (the CMHC column). Rents are whole dollars a month.
 - **Step 3: Other Monthly Costs:** a list you can reorder, add to or remove from. Pick **Each year** under **How Often** to enter a yearly amount; the page divides it by 12. **Starts at $0 For** sets the types of home for which a cost starts at $0, such as hydro when living with family.
 - **Result and Help:** the help links and their two headings. **Show Survey Line** shows the About page's **Survey Figure** under the result; it needs **Show Survey Figure** on as well.
 - **Sharing:** **Off** hides the "Help us make the case" box, **Coming soon** shows it with the button switched off and sends nothing, and **On** sends a student's answers to the GRC Google Form. **On** needs the **Google Form ID** and all eleven **Form Question IDs**; publishing is blocked without them. Make sure **Privacy Note** says who can see the responses.
 - **Where These Numbers Come From:** one entry per source. Keep numbers out of these texts.
 
-Each year, once the new funding agreement and U of T's cost pages are out: update the year and **Last Checked**, the living allowances, both rent columns and their source names, the other costs and the TTC post-secondary pass, and the food figure; open every help link; and, with Sharing on, send one test answer and delete it from the response sheet.
+Each year, once the new funding agreement and U of T's cost pages are out: update the year and **Last Checked**, the living allowances, tuition and fees and UHIP, both rent columns and their source names, the other costs and the TTC post-secondary pass, and the food figure; open every help link; and, with Sharing on, send one test answer and delete it from the response sheet.
 
 ## Advanced Site Settings
 
