@@ -1,13 +1,13 @@
 ---
 title: '2026–27 Temerty Graduate Funding: Living Allowances, Awards and Funding Terms'
 description: A guide to Temerty’s 2026–27 harmonized base funding agreement for doctoral-stream MSc and PhD students, including living allowances, award top-ups and guaranteed funding periods.
-pubDate: 2026-10-15
-updatedDate: 2026-10-15
+pubDate: 2026-12-02
 status: current
 heroImage: /assets/fom-backgrounds/ffom-zoom-backgrounds-3-1080.webp
 heroImageAlt: University of Toronto campus and downtown Toronto skyline, with Temerty Faculty of Medicine branding.
 tags:
   - scholarships-bursaries-awards
+topic: funding-awards
 ---
 
 Your funding letter can be hard to make sense of, especially when tuition and scholarships enter the picture. We've put together this guide to Temerty's 2026-27 harmonized base funding agreement to help you check your own package. It applies to doctoral-stream MSc and PhD students.
@@ -23,7 +23,7 @@ For your day-to-day budget, start with the living allowance. It's $30,416.28 a y
 | UHIP                             | Not applicable | Not applicable | $948.00           | $948.00           |
 | Total calculated from components | $40,398.67     | $42,191.08     | $67,116.67        | $43,139.08        |
 
-We calculated the totals above from the listed components. The source gives a domestic MSc total of $40,308.67, but its figures add up to $40,398.67. We've used $40,398.67 in the table.
+We calculated the totals above from the listed components. The agreement lists a domestic MSc total of $40,308.67, but its figures add up to $40,398.67. We've used $40,398.67 in the table.
 
 The agreement labels the domestic MSc figures for the 2026-27 Fall and Winter session or earlier. Tuition and fees include program fees, mandatory incidental fees, system access fees and ancillary fees. For eligible students, Graduate Student Supplement funding covers part of the stipend.
 
@@ -67,6 +67,6 @@ There are exceptions to who this agreement covers. It excludes students who rece
 
 Keep your funding letter handy when you read the agreement. If a deduction, top-up or funding period doesn't match what you expected, ask your graduate unit for a written explanation. You should be able to see how they calculated your package.
 
-[Read the full 2026-27 Temerty Harmonized Base Funding Agreement.](https://physiology.utoronto.ca/2026-27-temerty-faculty-medicine-harmonized-base-funding-agreement)
+[Read the full 2026-27 Temerty Harmonized Base Funding Agreement on Temerty Medicine's funding page.](https://rhse.temertymedicine.utoronto.ca/temerty-medicine-harmonized-base-funding)
 
 This is a GRC summary of the agreement, not a replacement for it. For questions about your own payments or eligibility, check the full agreement and speak with your graduate unit.
