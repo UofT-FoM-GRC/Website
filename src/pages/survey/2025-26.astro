@@ -21,9 +21,6 @@ const { email } = site.data.contact
 const instagram = site.data.socialLinks.find(({ network }) => network === 'instagram')
 
 const reportUrl = '/reports/2025-26-graduate-student-survey-report.pdf'
-// The 2026-27 survey (Google Form), open from November 3, 2026. The homepage button links here too
-// (Homepage > Hero Buttons in the site editor); change both if the link changes.
-const surveyUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSc3IWR4KKBGWqb1qGO-RTXRbAjgKDlE3n34QXjt4QIW7jpwlw/viewform'
 
 const sections = [
 	{ id: 'at-a-glance', label: 'At a glance' },
@@ -184,28 +181,35 @@ const disclosure =
 		<!-- Headline, the download button and links to each section. -->
 		<section aria-labelledby="survey-heading" class="border-b border-[#E3E8F0] dark:border-slate-800">
 			<div class="mx-auto flex max-w-[1180px] flex-col items-start gap-5 px-5 py-12 md:px-10 md:py-16">
-				<!-- While the survey is open it leads the page, ahead of last year's results. -->
+				<!-- The 2026-27 survey has closed: this note leads the page until its results are published. -->
 				<div
 					data-survey-callout
 					class="mb-3 flex w-full flex-col gap-4 rounded-2xl bg-[#1E3765] p-5 text-white sm:flex-row sm:items-center sm:justify-between md:px-7 md:py-6 dark:border dark:border-slate-700 dark:bg-slate-800"
 				>
 					<div class="flex flex-col gap-1">
 						<p class="m-0 font-mono text-xs font-medium tracking-[0.16em] text-[#F2C46B] uppercase md:text-sm">
-							Now open
+							Survey closed
 						</p>
-						<p class="m-0 text-2xl leading-tight font-bold">The 2026-27 survey is open</p>
+						<p class="m-0 text-2xl leading-tight font-bold">The 2026-27 survey is closed</p>
 						<p class="m-0 text-base text-[#D3DDF0]">
-							About 20 to 25 minutes. No names or email addresses are collected.
+							Thank you to everyone who took part! Stay tuned for the results and upcoming events.
 						</p>
 					</div>
-					<a
-						href={surveyUrl}
-						data-survey-link
-						class="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-lg bg-white px-5 py-2 text-base font-semibold text-[#1E3765] no-underline transition-colors hover:bg-[#EEF2F8] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none sm:self-center"
-					>
-						Take the 2026-27 survey
-						<Icon name="mdi:arrow-right" class="h-5 w-5" aria-hidden="true" />
-					</a>
+					{
+						instagram && (
+							<a
+								href={instagram.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								data-instagram-link
+								class="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-lg bg-white px-5 py-2 text-base font-semibold text-[#1E3765] no-underline transition-colors hover:bg-[#EEF2F8] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none sm:self-center"
+							>
+								<Icon name="mdi:instagram" class="h-5 w-5" aria-hidden="true" />
+								Follow us on Instagram
+								<span class="sr-only"> (opens in a new tab)</span>
+							</a>
+						)
+					}
 				</div>
 				<p
 					class="m-0 font-mono text-xs font-medium tracking-[0.16em] text-[#0B6E8A] uppercase md:text-sm dark:text-sky-300"
@@ -490,35 +494,37 @@ const disclosure =
 			</SurveySection>
 		</div>
 
-		<!-- This year's survey is open: the wording comes from the form's own description. -->
+		<!-- The 2026-27 survey has closed; its results will get their own page, such as /survey/2026-27. -->
 		<section aria-labelledby="next-survey-heading" class="bg-[#F4F6FA] dark:bg-slate-800">
 			<div
 				class="mx-auto flex max-w-[1180px] flex-col gap-5 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10"
 			>
 				<div class="flex max-w-[40rem] flex-col gap-1.5">
 					<h2 id="next-survey-heading" class="m-0 text-2xl font-bold text-[#1E3765] dark:text-slate-100">
-						The 2026-27 survey is open
+						Results are on the way
 					</h2>
 					<p class="m-0 text-base text-[#4B5872] dark:text-slate-300">
-						It takes about 20 to 25 minutes, and no names or email addresses are collected. More answers make a stronger
-						case.
+						The 2026-27 survey has closed, and we're working on the results. Follow us on Instagram for the results and
+						upcoming events.
 					</p>
 				</div>
-				<div class="flex flex-wrap gap-3">
-					<a href={surveyUrl} class={filledButton} data-survey-link>
-						Take the 2026-27 survey
-						<Icon name="mdi:arrow-right" class="h-5 w-5" aria-hidden="true" />
-					</a>
-					{
-						instagram && (
-							<a href={instagram.url} target="_blank" rel="noopener noreferrer" class={outlinedButton}>
+				{
+					instagram && (
+						<div class="flex flex-wrap gap-3">
+							<a
+								href={instagram.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class={filledButton}
+								data-instagram-link
+							>
 								<Icon name="mdi:instagram" class="h-5 w-5" aria-hidden="true" />
-								Follow us
-								<span class="sr-only"> on Instagram (opens in a new tab)</span>
+								Follow us on Instagram
+								<span class="sr-only"> (opens in a new tab)</span>
 							</a>
-						)
-					}
-				</div>
+						</div>
+					)
+				}
 			</div>
 		</section>
 	</main>

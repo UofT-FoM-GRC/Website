@@ -2,6 +2,7 @@
 title: 'Taking Your Survey Results to the Department Chairs'
 description: 'GRC members brought what 244 graduate students told us in the 2025-26 survey to the department chairs at Temerty Medicine'
 pubDate: 'Nov 26 2026'
+updatedDate: 'Dec 2 2026'
 heroImage: '/assets/chairs-meeting-2026-thumbs-up.webp'
 heroImageAlt: 'Four GRC members giving a thumbs up outside the meeting room after presenting to the department chairs, November 23, 2026'
 tags: ['other']
@@ -23,9 +24,8 @@ Thank you to everyone on the team who presented, with a special shoutout to Mich
 
 Most of all, thank you to the 244 of you who filled out last year's survey. Your answers made this conversation possible.
 
-The 2026-27 Graduate Student Survey is open now. It takes 20 to 25 minutes, and no names or email addresses are collected.
+**Update, December 2:** The 2026-27 Graduate Student Survey is now closed. Thank you to everyone who took part! We're working on the results. Follow us on Instagram at [@grc_uoftfacmed](https://www.instagram.com/grc_uoftfacmed/) for the results and upcoming events.
 
-- [Take the 2026-27 survey](https://docs.google.com/forms/d/e/1FAIpQLSc3IWR4KKBGWqb1qGO-RTXRbAjgKDlE3n34QXjt4QIW7jpwlw/viewform)
 - [See the 2025-26 results](/survey/2025-26)
 
 Sincerely,
