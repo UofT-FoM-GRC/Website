@@ -11,7 +11,7 @@ import { semanticBlockRemarkPlugin } from './src/utils/semanticBlocks'
 export default defineConfig({
 	site: 'https://uoftfomgrc.ca',
 	compressHTML: true,
-	integrations: [mdx(), icon(), alpinejs()],
+	integrations: [mdx(), icon(), alpinejs({ entrypoint: '/src/alpine' })],
 	markdown: {
 		processor: unified({ remarkPlugins: [remarkDirective, semanticBlockRemarkPlugin] })
 	},

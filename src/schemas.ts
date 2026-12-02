@@ -1,5 +1,6 @@
 import { z } from 'astro/zod'
 import { cmsDateKey, torontoDate } from './utils/blog'
+import { costId as calculatorCostId } from './utils/stipendCalculator'
 
 // Blog Tags
 export const blogTagSchema = z.enum([
@@ -275,7 +276,7 @@ export const homepageSchema = z.object({
 		imageAlt: requiredStringSchema,
 		lines: z.array(requiredStringSchema).min(2).max(5)
 	}),
-	highlights: z.array(homepageHighlightSchema).max(3).default([])
+	highlights: z.array(homepageHighlightSchema).max(4).default([])
 })
 
 const teamMemberImageSchema = z
@@ -418,6 +419,199 @@ export const pagesSchema = z.object({
 	blog: z.object({ band: pageBandSchema }),
 	contact: z.object({ band: pageBandSchema })
 })
+
+// The stipend calculator's yearly numbers. Campuses and types of home are fixed, so a rent is never missing.
+export const calculatorCampuses = ['stGeorge', 'mississauga', 'scarborough'] as const
+export const calculatorHomes = ['room', 'studio', 'oneBedroom', 'family'] as const
+// One Google Form question per item, in the order the form lists them.
+export const calculatorShareQuestions = [
+	'academicYear',
+	'program',
+	'campus',
+	'home',
+	'allowance',
+	'otherMoney',
+	'rent',
+	'otherCosts',
+	'result',
+	'everyCost',
+	'changed'
+] as const
+
+const emptyToUndefined = (value: unknown) => (value === '' || value === null ? undefined : value)
+const rentAmountSchema = z.number().int('Use whole dollars.').min(0).max(10_000)
+const optionalRentAmountSchema = z.preprocess(emptyToUndefined, rentAmountSchema.optional())
+const campusRentSchema = z.object({
+	stGeorge: rentAmountSchema,
+	mississauga: rentAmountSchema,
+	scarborough: rentAmountSchema
+})
+const calculatorHomeSchema = z.object({
+	label: requiredStringSchema,
+	rent: campusRentSchema,
+	// The comparison rent (CMHC) is optional; it has no figure for a room.
+	comparisonRent: z
+		.object({
+			stGeorge: optionalRentAmountSchema,
+			mississauga: optionalRentAmountSchema,
+			scarborough: optionalRentAmountSchema
+		})
+		.default({}),
+	note: optionalCmsStringSchema
+})
+const calculatorProgramSchema = z.object({
+	label: requiredStringSchema,
+	yearlyAllowance: z.number().positive('Enter the yearly living allowance.').max(100_000)
+})
+const calculatorCostSchema = z.object({
+	label: requiredStringSchema,
+	amount: z.number().min(0).max(100_000),
+	// A yearly amount is divided by 12 on the page.
+	per: z.enum(['month', 'year']).default('month'),
+	group: z.enum(['food', 'transit', 'bills', 'other']),
+	hint: optionalCmsStringSchema,
+	startsAtZeroFor: z.array(z.enum(calculatorHomes)).default([])
+})
+const shareEntrySchema = z.preprocess(
+	emptyToUndefined,
+	z
+		.string()
+		.trim()
+		.regex(/^entry\.\d+$/, 'Use the entry number from the pre-filled link, for example entry.123456789.')
+		.optional()
+)
+
+export const calculatorSchema = z
+	.object({
+		academicYear: z
+			.string()
+			.trim()
+			.regex(/^\d{4}[–-]\d{2}$/, 'Use a year like 2026–27.'),
+		lastChecked: z.preprocess(
+			(value) => (value instanceof Date ? value.toISOString().slice(0, 10) : value),
+			z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use a date like 2026-10-23.')
+		),
+		band: pageBandSchema,
+		funding: z.object({
+			programs: z.object({ msc: calculatorProgramSchema, phd: calculatorProgramSchema }),
+			otherMoneyHint: requiredStringSchema
+		}),
+		home: z.object({
+			campuses: z.object({
+				stGeorge: requiredStringSchema,
+				mississauga: requiredStringSchema,
+				scarborough: requiredStringSchema
+			}),
+			startCampus: z.enum(calculatorCampuses).default('stGeorge'),
+			rentSource: requiredStringSchema,
+			comparisonSource: optionalCmsStringSchema,
+			types: z.object({
+				room: calculatorHomeSchema,
+				studio: calculatorHomeSchema,
+				oneBedroom: calculatorHomeSchema,
+				family: calculatorHomeSchema
+			})
+		}),
+		costsIntro: requiredStringSchema,
+		costs: z.array(calculatorCostSchema).min(1),
+		result: z.object({
+			// The survey line also needs Show Survey Figure on in the About page settings.
+			showSurveyLine: z.boolean().default(true),
+			helpHeadingShort: requiredStringSchema,
+			helpHeadingCovered: requiredStringSchema,
+			helpLinks: z
+				.array(
+					z.object({ label: requiredStringSchema, url: internalOrExternalUrlSchema, note: optionalCmsStringSchema })
+				)
+				.default([])
+		}),
+		sharing: z.object({
+			// hidden: no share box; coming-soon: box shown with its button switched off; open: sends to the Google Form.
+			status: z.enum(['hidden', 'coming-soon', 'open']).default('coming-soon'),
+			comingSoonText: requiredStringSchema,
+			openText: requiredStringSchema,
+			consent: requiredStringSchema,
+			privacyNote: requiredStringSchema,
+			thanks: requiredStringSchema,
+			fallback: requiredStringSchema,
+			formId: z.preprocess(
+				emptyToUndefined,
+				z
+					.string()
+					.trim()
+					.regex(/^[\w-]{20,}$/, 'Paste the long code between /d/e/ and /viewform in the form link.')
+					.optional()
+			),
+			entries: z
+				.object({
+					academicYear: shareEntrySchema,
+					program: shareEntrySchema,
+					campus: shareEntrySchema,
+					home: shareEntrySchema,
+					allowance: shareEntrySchema,
+					otherMoney: shareEntrySchema,
+					rent: shareEntrySchema,
+					otherCosts: shareEntrySchema,
+					result: shareEntrySchema,
+					everyCost: shareEntrySchema,
+					changed: shareEntrySchema
+				})
+				.default({})
+		}),
+		sources: z
+			.array(
+				z.object({
+					title: requiredStringSchema,
+					text: requiredStringSchema,
+					linkLabel: requiredStringSchema,
+					url: internalOrExternalUrlSchema
+				})
+			)
+			.default([]),
+		planningNote: requiredStringSchema
+	})
+	.superRefine((calculator, context) => {
+		const seenCosts = new Set<string>()
+		calculator.costs.forEach(({ label }, index) => {
+			const id = calculatorCostId(label)
+			if (seenCosts.has(id)) {
+				context.addIssue({
+					code: 'custom',
+					path: ['costs', index, 'label'],
+					message: 'Each cost label must be different.'
+				})
+			}
+			seenCosts.add(id)
+		})
+
+		const { sharing } = calculator
+		if (sharing.status !== 'open') return
+		if (!sharing.formId) {
+			context.addIssue({
+				code: 'custom',
+				path: ['sharing', 'formId'],
+				message: 'Add the form details, or set Sharing to Coming soon.'
+			})
+		}
+		const seenEntries = new Set<string>()
+		for (const question of calculatorShareQuestions) {
+			const entry = sharing.entries[question]
+			if (!entry) {
+				context.addIssue({
+					code: 'custom',
+					path: ['sharing', 'entries', question],
+					message: 'Add the form details, or set Sharing to Coming soon.'
+				})
+			} else if (seenEntries.has(entry)) {
+				context.addIssue({
+					code: 'custom',
+					path: ['sharing', 'entries', question],
+					message: 'Each question needs its own entry number.'
+				})
+			}
+			if (entry) seenEntries.add(entry)
+		}
+	})
 
 export const createAnnouncementsSchema = () =>
 	z

@@ -1,0 +1,31 @@
+---
+import PageSection from '../PageSection.astro'
+
+interface Props {
+	sources: { title: string; text: string; linkLabel: string; url: string }[]
+	note: string
+}
+
+const { sources, note } = Astro.props
+---
+
+<!-- Where each starting number comes from, so every number on the page can be checked. -->
+<PageSection id="sources-heading" title="Where these numbers come from" tag="Updated each year">
+	<ul class="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+		{
+			sources.map((source) => (
+				<li class="flex flex-col gap-1">
+					<span class="text-[17px] leading-snug font-bold text-[#13203A] dark:text-slate-100">{source.title}</span>
+					<span class="text-[15px] leading-normal text-[#4B5872] dark:text-slate-400">{source.text}</span>
+					<a
+						href={source.url}
+						class="text-[15px] leading-normal font-semibold text-[#0B6E8A] underline-offset-[3px] hover:text-[#1E3765] dark:text-sky-300 dark:hover:text-sky-200"
+					>
+						{source.linkLabel}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+	<p class="m-0 text-sm leading-snug text-[#4B5872] dark:text-slate-400">{note}</p>
+</PageSection>

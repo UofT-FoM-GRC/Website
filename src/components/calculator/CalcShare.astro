@@ -1,0 +1,115 @@
+---
+import type { SharingStatus } from '../../utils/stipendCalculator'
+
+interface Props {
+	status: SharingStatus
+	comingSoonText: string
+	openText: string
+	consent: string
+	privacyNote: string
+	thanks: string
+	fallback: string
+}
+
+const { status, comingSoonText, openText, consent, privacyNote, thanks, fallback } = Astro.props
+const buttonClass =
+	'min-h-12 self-start rounded-lg border-0 px-[22px] text-base font-semibold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0B6E8A]'
+---
+
+{
+	status !== 'hidden' && (
+		<section
+			data-share
+			data-share-status={status}
+			aria-labelledby="share-heading"
+			class="flex flex-col gap-3.5 rounded-2xl bg-[#EEF2F8] p-6 dark:bg-slate-800/70"
+		>
+			<h2
+				id="share-heading"
+				class="flex flex-wrap items-center gap-2 text-xl leading-snug font-bold text-[#1E3765] dark:text-slate-100"
+			>
+				Help us make the case
+				{status === 'coming-soon' && (
+					<span class="rounded-full bg-[#F6DCA4] px-2 py-1 text-[11px] leading-none font-semibold tracking-wide text-[#5C4510] uppercase">
+						<span class="sr-only">coming </span>Soon
+					</span>
+				)}
+			</h2>
+
+			{status === 'coming-soon' ? (
+				<>
+					<p class="m-0 text-base leading-normal text-[#13203A] dark:text-slate-200">{comingSoonText}</p>
+					<button
+						type="button"
+						disabled
+						class:list={[
+							buttonClass,
+							'cursor-not-allowed bg-[#C9D2E0] text-[#3E4A63] dark:bg-slate-700 dark:text-slate-300'
+						]}
+					>
+						Share anonymously
+					</button>
+				</>
+			) : (
+				<>
+					<div x-show="shareState !== 'sent'" class="flex flex-col gap-3.5">
+						<p class="m-0 text-base leading-normal text-[#13203A] dark:text-slate-200">{openText}</p>
+						<div class="flex items-start gap-3">
+							<input
+								id="share-consent"
+								type="checkbox"
+								x-model="agree"
+								class="mt-0.5 h-[22px] w-[22px] shrink-0 cursor-pointer accent-[#1E3765]"
+							/>
+							<label
+								for="share-consent"
+								class="cursor-pointer text-[15px] leading-snug text-[#13203A] dark:text-slate-200"
+							>
+								{consent}
+							</label>
+						</div>
+						<button
+							type="button"
+							x-on:click="share()"
+							x-bind:disabled="!canShare"
+							class:list={[
+								buttonClass,
+								'cursor-pointer bg-[#1E3765] text-white disabled:cursor-not-allowed disabled:bg-[#C9D2E0] disabled:text-[#3E4A63] dark:bg-sky-300 dark:text-slate-900'
+							]}
+						>
+							Share anonymously
+						</button>
+						<p x-show="!ready" class="m-0 text-sm text-[#4B5872] dark:text-slate-400">
+							Pick your program and type of home first.
+						</p>
+						<p class="m-0 text-sm leading-snug text-[#4B5872] dark:text-slate-400">{privacyNote}</p>
+						<p
+							x-show="shareState === 'failed'"
+							x-cloak
+							role="alert"
+							class="m-0 text-sm leading-snug text-[#13203A] dark:text-slate-100"
+						>
+							{fallback}{' '}
+							<a
+								x-bind:href="fallbackUrl"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="font-semibold text-[#0B6E8A] dark:text-sky-300"
+							>
+								Open the form
+							</a>
+						</p>
+					</div>
+					<p
+						x-show="shareState === 'sent'"
+						x-cloak
+						role="status"
+						class="m-0 text-base text-[#13203A] dark:text-slate-100"
+					>
+						{thanks}
+					</p>
+				</>
+			)}
+		</section>
+	)
+}

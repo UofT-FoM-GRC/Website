@@ -1,0 +1,127 @@
+---
+interface Props {
+	academicYear: string
+	/** "October 23, 2026". */
+	lastChecked: string
+	/** The About page survey figure, when both of its switches are on. */
+	survey?: { value: number; statement: string; source: string }
+}
+
+const { academicYear, lastChecked, survey } = Astro.props
+
+// Bar colours follow the legend order: rent, food, transit, bills, everything else.
+const segments = [
+	{ key: 'rent', bar: 'bg-[#1E3765] dark:bg-sky-200' },
+	{ key: 'food', bar: 'bg-[#4F6FA3] dark:bg-sky-400' },
+	{ key: 'transit', bar: 'bg-[#8DA7CF] dark:bg-sky-700' },
+	{ key: 'bills', bar: 'bg-[#F2C46B]' },
+	{ key: 'other', bar: 'bg-[#C3CCDA] dark:bg-slate-500' }
+]
+const rowClass = 'flex justify-between gap-3 text-[15px] leading-snug text-[#13203A] dark:text-slate-100'
+const trackClass = 'flex h-5 w-full overflow-hidden rounded-md bg-[#EEF2F8] dark:bg-slate-700'
+---
+
+<!-- The result: short or left over each month, the 12-month total, and money in against costs. -->
+<section
+	id="calculator-result"
+	x-ref="result"
+	aria-labelledby="result-heading"
+	class="flex scroll-mt-24 flex-col gap-5 rounded-2xl border border-[#D6DDE9] bg-white p-6 sm:p-7 dark:border-slate-700 dark:bg-slate-800"
+>
+	<h2
+		id="result-heading"
+		class="font-mono text-xs font-medium tracking-[0.1em] text-[#5A6680] uppercase dark:text-slate-400"
+	>
+		Your result
+	</h2>
+	<p class="sr-only" aria-live="polite" x-text="ready ? monthSentence : ''"></p>
+
+	<noscript>
+		<p class="m-0 text-lg leading-snug font-semibold text-[#1E3765] dark:text-slate-100">
+			Turn on JavaScript to see your result.
+		</p>
+	</noscript>
+	<p x-show="!ready" class="m-0 text-xl leading-snug font-semibold text-[#1E3765] dark:text-slate-100">
+		Pick your program and type of home to see your result.
+	</p>
+
+	<div x-show="ready" x-cloak class="flex flex-col gap-5">
+		<div class="flex flex-col gap-1">
+			<p class="m-0 text-base font-semibold text-[#4B5872] dark:text-slate-400">Each month</p>
+			<p class="m-0 flex flex-wrap items-center gap-3" aria-hidden="true">
+				<span
+					data-month-amount
+					class="text-[3.5rem] leading-none font-bold tracking-tight text-[#1E3765] dark:text-white"
+					x-text="monthAmount"></span>
+				<span
+					x-show="summary.short"
+					class="rounded-full bg-[#F2C46B] px-3.5 py-1.5 text-[17px] leading-none font-bold text-[#13203A]">short</span
+				>
+				<span
+					x-show="!summary.short"
+					class="rounded-full bg-[#E3EEF2] px-3.5 py-1.5 text-[17px] leading-none font-bold text-[#0B5A70] dark:bg-slate-700 dark:text-sky-200"
+					>left over</span
+				>
+			</p>
+			<p class="m-0 text-[17px] leading-snug text-[#13203A] dark:text-slate-100" x-text="yearSentence"></p>
+		</div>
+
+		<div class="flex flex-col gap-3.5">
+			<div class="flex flex-col gap-1.5">
+				<p class:list={['m-0', rowClass]}>
+					<span class="font-semibold">Money in</span><span x-text="incomeText"></span>
+				</p>
+				<div class={trackClass} aria-hidden="true">
+					<div class="h-full bg-[#0B6E8A] dark:bg-teal-300" x-bind:style="`width: ${bars.income}%`"></div>
+				</div>
+			</div>
+			<div class="flex flex-col gap-1.5">
+				<p class:list={['m-0', rowClass]}>
+					<span class="font-semibold">Costs</span><span x-text="costText"></span>
+				</p>
+				<div class={trackClass} aria-hidden="true">
+					{
+						segments.map((segment, index) => (
+							<div
+								class:list={['h-full shrink-0', segment.bar]}
+								x-bind:style={`\`width: \${bars.segments[${index}].width}%\``}
+							/>
+						))
+					}
+				</div>
+			</div>
+			<ul class="m-0 flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0" aria-label="Costs each month">
+				{
+					segments.map((segment, index) => (
+						<li class="inline-flex items-center gap-1.5 text-sm leading-snug text-[#4B5872] dark:text-slate-300">
+							<span class:list={['inline-block h-2.5 w-2.5 rounded-sm', segment.bar]} aria-hidden="true" />
+							<span x-text={`legend[${index}].label + ' ' + legend[${index}].amount`} />
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+
+	{
+		survey && (
+			<p
+				data-survey-line
+				class="m-0 border-t border-[#D6DDE9] pt-4 text-base leading-normal text-[#4B5872] dark:border-slate-700 dark:text-slate-300"
+			>
+				<strong class="text-[#1E3765] dark:text-white">{survey.value} of 100</strong> {survey.statement}
+				<span class="mt-1 block text-sm text-[#5A6680] dark:text-slate-400">{survey.source}</span>
+			</p>
+		)
+	}
+	<p class="m-0 text-sm leading-snug text-[#5A6680] dark:text-slate-400">
+		Numbers for {academicYear}, last checked {lastChecked}.
+	</p>
+	<button
+		type="button"
+		x-on:click="reset()"
+		class="min-h-11 cursor-pointer self-start border-0 bg-transparent p-0 text-base font-semibold text-[#0B6E8A] underline underline-offset-[3px] hover:text-[#1E3765] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0B6E8A] dark:text-sky-300 dark:hover:text-sky-200"
+	>
+		Start again with the starting numbers
+	</button>
+</section>

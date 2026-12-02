@@ -49,7 +49,7 @@ test('homepage hero lines require two to five entries', () => {
 	expect(issuePaths(homepageSchema.safeParse(withLines(6)))).toEqual(['hero.lines'])
 })
 
-test('homepage hero buttons are optional, at most three, and need a safe link once they stop being coming soon', () => {
+test('homepage hero buttons are optional, at most four, and need a safe link once they stop being coming soon', () => {
 	const withHighlights = (highlights: unknown) => homepageSchema.safeParse({ ...homepage, highlights })
 	const button = { label: 'Survey results' }
 
@@ -62,7 +62,8 @@ test('homepage hero buttons are optional, at most three, and need a safe link on
 	expect(parsed.success).toBeTruthy()
 	if (parsed.success) expect(parsed.data.highlights[0].comingSoon).toBe(true)
 
-	expect(issuePaths(withHighlights(Array(4).fill(button)))).toEqual(['highlights'])
+	expect(withHighlights(Array(4).fill(button)).success).toBeTruthy()
+	expect(issuePaths(withHighlights(Array(5).fill(button)))).toEqual(['highlights'])
 	expect(issuePaths(withHighlights([{ ...button, comingSoon: false }]))).toEqual(['highlights.0.url'])
 	expect(withHighlights([{ ...button, comingSoon: false, url: '/resources' }]).success).toBeTruthy()
 	expect(issuePaths(withHighlights([{ ...button, comingSoon: false, url: 'javascript:alert(1)' }]))).toEqual([
@@ -99,6 +100,32 @@ test('homepage hero buttons sit under the social links in order, and coming-soon
 	expect(first!.y).toBeGreaterThan(social!.y + social!.height - 1)
 	// Small buttons, not cards.
 	expect(first!.height).toBeLessThan(56)
+})
+
+test('on phones the hero buttons stack in one column at the same width; wider screens keep one row', async ({
+	page
+}) => {
+	const highlights = homepage.highlights ?? []
+	test.skip(highlights.length < 2, 'Needs at least two hero buttons.')
+
+	await page.setViewportSize({ width: 390, height: 844 })
+	await page.goto('/')
+	const boxes = async () =>
+		page.locator('[data-highlights] > li').evaluateAll((items) =>
+			items.map((item) => {
+				const { x, y, width } = item.getBoundingClientRect()
+				return { x: Math.round(x), y: Math.round(y), width: Math.round(width) }
+			})
+		)
+	const phone = await boxes()
+	expect(new Set(phone.map(({ x }) => x)).size).toBe(1)
+	expect(new Set(phone.map(({ width }) => width)).size).toBe(1)
+	for (let index = 1; index < phone.length; index += 1) expect(phone[index].y).toBeGreaterThan(phone[index - 1].y)
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+
+	await page.setViewportSize({ width: 1280, height: 800 })
+	const laptop = await boxes()
+	expect(new Set(laptop.map(({ y }) => y)).size).toBe(1)
 })
 
 test('navigation links accept internal, https, mail, telephone, and fragment destinations', () => {

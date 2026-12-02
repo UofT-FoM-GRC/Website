@@ -23,6 +23,7 @@ export const GET: APIRoute = async () => {
 		'/team/',
 		'/blog/',
 		'/resources/',
+		'/resources/stipend-calculator/',
 		'/contact/',
 		'/survey/2025-26/',
 		...resources.map((resource) => `/resources/${resource.data.slug}/`),

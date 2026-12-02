@@ -533,8 +533,8 @@ collections:
             widget: list
             required: false
             min: 0
-            max: 3
-            hint: 'Up to three small buttons under the social links. Buttons with a link are filled in; coming-soon buttons are lighter. Drag to set the order.'
+            max: 4
+            hint: 'Up to four small buttons under the social links. On phones they stack in one column. Buttons with a link are filled in; coming-soon buttons are lighter. Drag to set the order.'
             fields:
               - { label: Label, name: label, widget: string, hint: 'Example: Survey results' }
               - {
@@ -869,6 +869,412 @@ collections:
                   hint: The photo band at the top of the Contact page.,
                   fields: *page_band_fields
                 }
+  - name: stipend_calculator
+    label: Stipend Calculator
+    description: The yearly numbers behind the stipend calculator on the Resources page. Check them every year when the new funding agreement and the U of T cost pages come out.
+    files:
+      - label: Stipend Calculator
+        name: calculator
+        file: src/data/stipend-calculator.json
+        preview_path: '/resources/stipend-calculator/'
+        fields:
+          - {
+              label: Academic Year,
+              name: academicYear,
+              widget: string,
+              hint: 'Example: 2026–27. Shown with the living allowance.',
+              pattern: ['^\d{4}[–-]\d{2}$', 'Use a year like 2026–27.']
+            }
+          - {
+              label: Last Checked,
+              name: lastChecked,
+              widget: datetime,
+              type: date,
+              format: 'YYYY-MM-DD',
+              date_format: 'YYYY-MM-DD',
+              time_format: false,
+              hint: The day you last checked every number on this page. Shown under the result.
+            }
+          - {
+              label: Page Heading,
+              name: band,
+              widget: object,
+              hint: The photo band at the top of the page.,
+              fields: *page_band_fields
+            }
+          - label: 'Step 1: Funding'
+            name: funding
+            widget: object
+            fields:
+              - label: Programs
+                name: programs
+                widget: object
+                fields:
+                  - label: MSc
+                    name: msc
+                    widget: object
+                    fields: &calculator_program_fields
+                      - { label: Label, name: label, widget: string }
+                      - {
+                          label: Living Allowance Each Year,
+                          name: yearlyAllowance,
+                          widget: number,
+                          value_type: float,
+                          min: 0,
+                          step: 0.01,
+                          hint: 'From the Harmonized Base Funding Agreement, for example 30416.28. The page divides it by 12.'
+                        }
+                  - { label: PhD, name: phd, widget: object, fields: *calculator_program_fields }
+              - {
+                  label: Other Money Hint,
+                  name: otherMoneyHint,
+                  widget: text,
+                  hint: The text under the Other money each month box.
+                }
+          - label: 'Step 2: Home'
+            name: home
+            widget: object
+            fields:
+              - label: Campus Names
+                name: campuses
+                widget: object
+                fields:
+                  - { label: St. George, name: stGeorge, widget: string }
+                  - { label: Mississauga, name: mississauga, widget: string }
+                  - { label: Scarborough, name: scarborough, widget: string }
+              - {
+                  label: Campus Picked to Start,
+                  name: startCampus,
+                  widget: select,
+                  default: stGeorge,
+                  options:
+                    [
+                      { label: St. George, value: stGeorge },
+                      { label: Mississauga, value: mississauga },
+                      { label: Scarborough, value: scarborough }
+                    ]
+                }
+              - {
+                  label: Rent Source Name,
+                  name: rentSource,
+                  widget: string,
+                  hint: 'Named after the typical rent, for example: U of T Housing Finder listings, April 2025 to March 2026.'
+                }
+              - {
+                  label: Comparison Source Name,
+                  name: comparisonSource,
+                  widget: string,
+                  required: false,
+                  hint: 'Named after the comparison rent, for example: CMHC, October 2025.'
+                }
+              - label: Types of Home
+                name: types
+                widget: object
+                hint: The four types of home are fixed so a rent is never missing. Rents are whole dollars a month.
+                fields:
+                  - label: Room in a Shared Place
+                    name: room
+                    widget: object
+                    fields: &calculator_home_fields
+                      - { label: Label, name: label, widget: string }
+                      - label: Typical Rent Near Each Campus
+                        name: rent
+                        widget: object
+                        hint: The starting rent. From the Housing Finder column of the U of T Rental costs page.
+                        fields:
+                          - { label: St. George, name: stGeorge, widget: number, value_type: int, min: 0, max: 10000 }
+                          - {
+                              label: Mississauga,
+                              name: mississauga,
+                              widget: number,
+                              value_type: int,
+                              min: 0,
+                              max: 10000
+                            }
+                          - {
+                              label: Scarborough,
+                              name: scarborough,
+                              widget: number,
+                              value_type: int,
+                              min: 0,
+                              max: 10000
+                            }
+                      - label: Comparison Rent Near Each Campus
+                        name: comparisonRent
+                        widget: object
+                        required: false
+                        hint: Optional. Shown in the hint for comparison. From the CMHC column of the U of T Rental costs page.
+                        fields:
+                          - {
+                              label: St. George,
+                              name: stGeorge,
+                              widget: number,
+                              value_type: int,
+                              min: 0,
+                              max: 10000,
+                              required: false
+                            }
+                          - {
+                              label: Mississauga,
+                              name: mississauga,
+                              widget: number,
+                              value_type: int,
+                              min: 0,
+                              max: 10000,
+                              required: false
+                            }
+                          - {
+                              label: Scarborough,
+                              name: scarborough,
+                              widget: number,
+                              value_type: int,
+                              min: 0,
+                              max: 10000,
+                              required: false
+                            }
+                      - {
+                          label: Note,
+                          name: note,
+                          widget: string,
+                          required: false,
+                          hint: Optional. Added to the rent hint.
+                        }
+                  - { label: Studio, name: studio, widget: object, fields: *calculator_home_fields }
+                  - { label: 1-Bedroom, name: oneBedroom, widget: object, fields: *calculator_home_fields }
+                  - { label: With Family, name: family, widget: object, fields: *calculator_home_fields }
+          - {
+              label: 'Step 3: Introduction',
+              name: costsIntro,
+              widget: text,
+              hint: The sentence above the other monthly costs.
+            }
+          - label: 'Step 3: Other Monthly Costs'
+            name: costs
+            widget: list
+            min: 1
+            hint: Drag to set the order. Each label must be different.
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Amount, name: amount, widget: number, value_type: float, min: 0, step: 0.01 }
+              - {
+                  label: How Often,
+                  name: per,
+                  widget: select,
+                  default: month,
+                  options: [{ label: Each month, value: month }, { label: Each year, value: year }],
+                  hint: 'Pick Each year to enter a yearly amount; the page divides it by 12. Books at $550 a term for two terms are 1100 each year.'
+                }
+              - {
+                  label: Chart Group,
+                  name: group,
+                  widget: select,
+                  options:
+                    [
+                      { label: Food, value: food },
+                      { label: Transit, value: transit },
+                      { label: Bills, value: bills },
+                      { label: Everything else, value: other }
+                    ]
+                }
+              - { label: Hint, name: hint, widget: string, required: false, hint: Where the number comes from. }
+              - {
+                  label: Starts at $0 For,
+                  name: startsAtZeroFor,
+                  widget: select,
+                  multiple: true,
+                  required: false,
+                  hint: 'Optional. Types of home for which this cost starts at $0, such as hydro when living with family.',
+                  options:
+                    [
+                      { label: Room in a shared place, value: room },
+                      { label: Studio, value: studio },
+                      { label: 1-bedroom, value: oneBedroom },
+                      { label: With family, value: family }
+                    ]
+                }
+          - label: Result and Help
+            name: result
+            widget: object
+            fields:
+              - {
+                  label: Show Survey Line,
+                  name: showSurveyLine,
+                  widget: boolean,
+                  default: true,
+                  required: false,
+                  hint: The number and wording come from Survey Figure on the About page. The line shows only when this and Show Survey Figure are both on.
+                }
+              - { label: Help Heading When Short, name: helpHeadingShort, widget: string }
+              - { label: Help Heading When Covered, name: helpHeadingCovered, widget: string }
+              - label: Help Links
+                name: helpLinks
+                widget: list
+                required: false
+                hint: Drag to set the order.
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - {
+                      label: Link,
+                      name: url,
+                      widget: string,
+                      hint: 'Include https:// for other sites or / for a page here, for example /blog/hbfa-2025-26-update/.',
+                      pattern:
+                        [
+                          '^(?:https?://|mailto:|tel:|/(?!/)|#)',
+                          'Use an https URL, mailto:, tel:, site-relative URL, or fragment.'
+                        ]
+                    }
+                  - { label: Note, name: note, widget: string, required: false }
+          - label: Sharing
+            name: sharing
+            widget: object
+            hint: The Help us make the case box beside the result.
+            fields:
+              - {
+                  label: Sharing,
+                  name: status,
+                  widget: select,
+                  default: coming-soon,
+                  options:
+                    [
+                      { label: 'Off: box hidden', value: hidden },
+                      { label: 'Coming soon: box shown, button switched off, nothing sent', value: coming-soon },
+                      { label: 'On: sends answers to the Google Form', value: open }
+                    ],
+                  hint: On needs the Google Form ID and every Form Question ID below.
+                }
+              - { label: Coming Soon Text, name: comingSoonText, widget: text }
+              - { label: Text When On, name: openText, widget: text }
+              - { label: Consent Text, name: consent, widget: text, hint: The words beside the tick box. }
+              - { label: Privacy Note, name: privacyNote, widget: text, hint: Must say who can see the responses. }
+              - { label: Thank-You Text, name: thanks, widget: string }
+              - {
+                  label: Fallback Text,
+                  name: fallback,
+                  widget: string,
+                  hint: 'Shown if sending fails, with a link to the form.'
+                }
+              - {
+                  label: Google Form ID,
+                  name: formId,
+                  widget: string,
+                  required: false,
+                  hint: Needed only when Sharing is On. The long code between /d/e/ and /viewform in the form link.
+                }
+              - label: Form Question IDs
+                name: entries
+                widget: object
+                required: false
+                hint: 'Needed only when Sharing is On. In the form, open the three-dot menu, choose Get pre-filled link, fill in every question and copy the link. Each entry. number in it belongs to one question.'
+                fields:
+                  - {
+                      label: Academic Year,
+                      name: academicYear,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Program,
+                      name: program,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Closest Campus,
+                      name: campus,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Type of Home,
+                      name: home,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Living Allowance Each Month,
+                      name: allowance,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Other Money Each Month,
+                      name: otherMoney,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Rent Each Month,
+                      name: rent,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Other Costs Each Month,
+                      name: otherCosts,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Left Over or Short Each Month,
+                      name: result,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Every Cost,
+                      name: everyCost,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+                  - {
+                      label: Changed by the Student,
+                      name: changed,
+                      widget: string,
+                      required: false,
+                      pattern:
+                        ['^entry\.\d+$', 'Use the entry number from the pre-filled link, for example entry.123456789.']
+                    }
+          - label: Where These Numbers Come From
+            name: sources
+            widget: list
+            required: false
+            hint: One entry per source, shown under the calculator. Keep numbers out of these texts; they come from the fields above.
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Link Text, name: linkLabel, widget: string }
+              - {
+                  label: Link,
+                  name: url,
+                  widget: string,
+                  pattern:
+                    [
+                      '^(?:https?://|mailto:|tel:|/(?!/)|#)',
+                      'Use an https URL, mailto:, tel:, site-relative URL, or fragment.'
+                    ]
+                }
+          - { label: Planning Note, name: planningNote, widget: string, hint: The last line on the page. }
   - name: advanced_site_settings
     label: Advanced Site Settings
     description: Navigation and contact/social settings for the whole site. These changes affect every page.

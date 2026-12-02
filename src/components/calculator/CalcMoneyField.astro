@@ -1,0 +1,45 @@
+---
+interface Props {
+	id: string
+	label: string
+	/** Calculator field the box reads and writes, such as rent or costValues[2]. */
+	model: string
+	/** Value shown before the calculator starts, and without JavaScript. */
+	value?: string
+	/** Hint under the box. */
+	hint?: string
+	/** Calculator field holding a hint that changes, such as rentHint; the hint above is shown until it loads. */
+	hintModel?: string
+}
+
+const { id, label, model, value, hint, hintModel } = Astro.props
+const hintId = `${id}-hint`
+---
+
+<!-- A labelled money box. It brings up the number keypad on phones and accepts "1,220" or "$1,220.50". -->
+<div class="flex flex-col gap-2">
+	<label for={id} class="text-base leading-snug font-semibold text-[#13203A] dark:text-slate-100">{label}</label>
+	<div
+		class="flex h-12 items-center gap-1.5 rounded-[10px] border-[1.5px] border-[#6E7B93] bg-white px-3.5 focus-within:border-[#0B6E8A] focus-within:ring-3 focus-within:ring-[#0B6E8A]/25 dark:border-slate-500 dark:bg-slate-900 dark:focus-within:border-sky-300 dark:focus-within:ring-sky-300/25"
+	>
+		<span aria-hidden="true" class="text-[17px] leading-none text-[#4B5872] dark:text-slate-400">$</span>
+		<input
+			id={id}
+			type="text"
+			inputmode="decimal"
+			autocomplete="off"
+			enterkeyhint="next"
+			value={value}
+			x-model={model}
+			aria-describedby={hint || hintModel ? hintId : undefined}
+			class="w-full min-w-0 grow border-0 bg-transparent p-0 text-lg leading-none font-semibold text-[#13203A] outline-none dark:text-slate-100"
+		/>
+	</div>
+	{
+		(hint || hintModel) && (
+			<p id={hintId} class="m-0 text-sm leading-snug text-[#4B5872] dark:text-slate-400" x-text={hintModel}>
+				{hint}
+			</p>
+		)
+	}
+</div>

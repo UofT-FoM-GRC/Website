@@ -6,7 +6,7 @@ Use <https://uoftfomgrc.ca/admin/>. Sign in with GitHub. Sveltia saves drafts on
 
 ## Edit content
 
-1. Open a task area: **Blog Posts**, **Resource Pages**, **Homepage Announcements**, **Homepage**, **Team and About Page**, **Resources, Blog and Contact Pages**, or **Advanced Site Settings**. **Blog Posts** creates and edits posts; **Resource Pages** edits the nine existing pages.
+1. Open a task area: **Blog Posts**, **Resource Pages**, **Homepage Announcements**, **Homepage**, **Team and About Page**, **Resources, Blog and Contact Pages**, **Stipend Calculator**, or **Advanced Site Settings**. **Blog Posts** creates and edits posts; **Resource Pages** edits the nine existing pages.
 2. Use labels, hints, lists, and image controls. Add meaningful image descriptions. Reorder lists with drag handles.
 3. Save. Incomplete drafts are allowed: missing required fields and invalid values are marked in the editor, and you can fix them later. A valid save creates or updates one draft pull request that can be revisited across sessions.
 4. When nothing is flagged, open **View Preview**. It points at the exact changed route in the Netlify deploy preview. Wait for **Building…** to finish; **Build Failed** means the preview needs a fix.
@@ -36,6 +36,20 @@ This area holds the photo band at the top of the Resources, Blog and Contact pag
 
 On the Blog page, each current post appears under its **Blog Page Topic**. Ended posts (archived or expired) are listed by academic year in the folded Archive at the bottom.
 
+## Stipend Calculator
+
+This area holds every number behind the calculator at `/resources/stipend-calculator/`. Sentences on the page that contain a number are put together from these fields, so change a number here and nowhere else.
+
+- **Academic Year** and **Last Checked** appear under the result. **Page Heading** is the photo band.
+- **Step 1: Funding:** the MSc and PhD **Living Allowance Each Year** from the Harmonized Base Funding Agreement. The page divides each by 12.
+- **Step 2: Home:** the campus picked when the page opens, and, for each of the four fixed types of home, the **Typical Rent Near Each Campus** (the Housing Finder column of U of T's Rental costs page) and the optional **Comparison Rent Near Each Campus** (the CMHC column). Rents are whole dollars a month.
+- **Step 3: Other Monthly Costs:** a list you can reorder, add to or remove from. Pick **Each year** under **How Often** to enter a yearly amount; the page divides it by 12. **Starts at $0 For** sets the types of home for which a cost starts at $0, such as hydro when living with family.
+- **Result and Help:** the help links and their two headings. **Show Survey Line** shows the About page's **Survey Figure** under the result; it needs **Show Survey Figure** on as well.
+- **Sharing:** **Off** hides the "Help us make the case" box, **Coming soon** shows it with the button switched off and sends nothing, and **On** sends a student's answers to the GRC Google Form. **On** needs the **Google Form ID** and all eleven **Form Question IDs**; publishing is blocked without them. Make sure **Privacy Note** says who can see the responses.
+- **Where These Numbers Come From:** one entry per source. Keep numbers out of these texts.
+
+Each year, once the new funding agreement and U of T's cost pages are out: update the year and **Last Checked**, the living allowances, both rent columns and their source names, the other costs and the TTC post-secondary pass, and the food figure; open every help link; and, with Sharing on, send one test answer and delete it from the response sheet.
+
 ## Advanced Site Settings
 
 **Advanced Site Settings** affects every page. It holds the header brand and navigation links, the Resources link, and the contact email plus social links used in the homepage hero, the About page and the Contact page. Turn on **Coming Soon** for a navigation link whose page is not published yet: it shows the label with a "Soon" tag and no link. **Resources Menu Label** is the text of the Resources link in the top bar, and **Resources Menu Position** sets how many main links come before it. In URL fields use `https://` for external pages, `/about` for a page on this site, `mailto:grc.facmed@utoronto.ca` for email, `tel:+14161234567` for telephone, or `#contact` for a section of the current page. **Resources Menu Links** has one entry per fixed resource page; choose the page from the list instead of typing a route, and drag entries to set the order of the topic cards under **Browse by topic** on the Resources page.
@@ -47,7 +61,7 @@ On the Blog page, each current post appears under its **Blog Page Topic**. Ended
 - Resource page URLs are protected. Existing section anchors are public links: do not change or repurpose them. Add new sections or cards instead.
 - Team years and members display in listed order; drag to reorder. **Current Team Year** must exactly match one listed **Academic Year** text, or the site build fails and publishing is blocked. Add photo and photo description together. A member without a photo shows their initials. **Pronouns** and **Bio** are optional; leave them empty unless the member supplied them. On the Team page, the current year shows photo cards, and a bio appears over the photo when a visitor hovers over or tabs to the card. Anyone whose **Position** includes "Advisor" is listed under Advisors as a small name card. Past years are folded; visitors can open as many as they like. **Team Page Heading** sets the photo band at the top of the Team page.
 - Homepage hero needs two to five lines. The first line is a small label above the heading, the second line is the page heading (keep it descriptive), and any further lines appear under it as a tagline.
-- **Hero Buttons** are up to three small buttons under the social links on the homepage. A button with a link is filled in so it stands out. While **Coming Soon** is on, a button is lighter, shows a "Soon" tag and is not a link. When its page is ready, turn **Coming Soon** off and add its **Link**.
+- **Hero Buttons** are up to four small buttons under the social links on the homepage. On phones they stack in one column, all the same width. A button with a link is filled in so it stands out. While **Coming Soon** is on, a button is lighter, shows a "Soon" tag and is not a link. When its page is ready, turn **Coming Soon** off and add its **Link**.
 - Homepage announcements display only when **Show on Homepage** is enabled; list order controls display order. An active announcement requires an expiry date and stays up through that Toronto date, then hides at the next scheduled daily rebuild. Leave an announcement inactive to keep it as an unpublished training item.
 - Blog posts and active announcements expire automatically on their Toronto calendar date. Expired or archived content stays at its URL with a historical notice, leaves topic listings, resource pages, search, feeds and the sitemap, and is marked `noindex`. Ended blog posts are still listed in the Blog page's folded Archive.
 - Every blog post needs a **Blog Page Topic**. A post saved without one appears under **More posts** at the end of the Blog page.

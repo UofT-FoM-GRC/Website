@@ -1,0 +1,232 @@
+{
+	"academicYear": "2026–27",
+	"lastChecked": "2026-10-23",
+	"band": {
+		"label": "Stipend calculator",
+		"title": "Does your stipend cover Toronto?",
+		"description": "Start from this year's living allowance and typical Toronto costs, then change any number to match your life.",
+		"image": "FoM_Sky.png",
+		"imageAlt": "Corner of the Medical Sciences Building against a blue sky"
+	},
+	"funding": {
+		"programs": {
+			"msc": {
+				"label": "MSc",
+				"yearlyAllowance": 30416.28
+			},
+			"phd": {
+				"label": "PhD",
+				"yearlyAllowance": 33568.69
+			}
+		},
+		"otherMoneyHint": "Award top-up, TA or RA work, help from family. If any of it is taxed, use what reaches your account."
+	},
+	"home": {
+		"campuses": {
+			"stGeorge": "St. George",
+			"mississauga": "Mississauga",
+			"scarborough": "Scarborough"
+		},
+		"startCampus": "stGeorge",
+		"rentSource": "U of T Housing Finder listings, April 2025 to March 2026",
+		"comparisonSource": "CMHC, October 2025",
+		"types": {
+			"room": {
+				"label": "Room in a shared place",
+				"rent": {
+					"stGeorge": 1220,
+					"mississauga": 1220,
+					"scarborough": 1220
+				},
+				"note": "U of T gives one average for a room across the GTA."
+			},
+			"studio": {
+				"label": "Studio",
+				"rent": {
+					"stGeorge": 1878,
+					"mississauga": 1300,
+					"scarborough": 1506
+				},
+				"comparisonRent": {
+					"stGeorge": 1606,
+					"mississauga": 1338,
+					"scarborough": 1460
+				}
+			},
+			"oneBedroom": {
+				"label": "1-bedroom",
+				"rent": {
+					"stGeorge": 2212,
+					"mississauga": 1841,
+					"scarborough": 1598
+				},
+				"comparisonRent": {
+					"stGeorge": 2042,
+					"mississauga": 1684,
+					"scarborough": 1633
+				}
+			},
+			"family": {
+				"label": "With family",
+				"rent": {
+					"stGeorge": 0,
+					"mississauga": 0,
+					"scarborough": 0
+				},
+				"note": "No rent to start with. Add what you pay your family, if anything."
+			}
+		}
+	},
+	"costsIntro": "Most of these start at the low end of U of T's own estimates. Change any of them to what you really spend.",
+	"costs": [
+		{
+			"label": "Hydro (electricity)",
+			"amount": 65,
+			"per": "month",
+			"group": "bills",
+			"hint": "U of T estimate: $65 or more",
+			"startsAtZeroFor": ["family"]
+		},
+		{
+			"label": "Home internet",
+			"amount": 60,
+			"per": "month",
+			"group": "bills",
+			"hint": "U of T estimate: $60 to $115",
+			"startsAtZeroFor": ["family"]
+		},
+		{
+			"label": "Phone",
+			"amount": 50,
+			"per": "month",
+			"group": "bills",
+			"hint": "U of T estimate: $50 to $100"
+		},
+		{
+			"label": "Tenant insurance",
+			"amount": 30,
+			"per": "month",
+			"group": "bills",
+			"hint": "U of T estimate: $30 to $50",
+			"startsAtZeroFor": ["family"]
+		},
+		{
+			"label": "Food and groceries",
+			"amount": 427,
+			"per": "month",
+			"group": "food",
+			"hint": "Public Health Ontario: a basic healthy diet cost $427 a month for one man living alone in 2024. U of T estimate: $350 or more."
+		},
+		{
+			"label": "Transit",
+			"amount": 128.15,
+			"per": "month",
+			"group": "transit",
+			"hint": "TTC post-secondary monthly pass. Low income? The TTC Fair Pass costs at most $98.70 a month. If you ride less, enter what you spend."
+		},
+		{
+			"label": "Clothing and shoes",
+			"amount": 50,
+			"per": "month",
+			"group": "other",
+			"hint": "U of T estimate: $50 to $100"
+		},
+		{
+			"label": "Entertainment and other",
+			"amount": 200,
+			"per": "month",
+			"group": "other",
+			"hint": "U of T estimate: $200, including restaurants and take-out"
+		},
+		{
+			"label": "Books and supplies",
+			"amount": 1100,
+			"per": "year",
+			"group": "other",
+			"hint": "U of T estimate: $550 a term, for fall and winter"
+		},
+		{
+			"label": "Emergency savings",
+			"amount": 550,
+			"per": "year",
+			"group": "other",
+			"hint": "U of T suggests $550 set aside each year"
+		},
+		{
+			"label": "Anything else",
+			"amount": 0,
+			"per": "month",
+			"group": "other",
+			"hint": "Visa fees, family support, a pet, debt"
+		}
+	],
+	"result": {
+		"showSurveyLine": true,
+		"helpHeadingShort": "If you are coming up short",
+		"helpHeadingCovered": "Plan the rest of your year",
+		"helpLinks": [
+			{
+				"label": "SGS financial help",
+				"url": "https://www.sgs.utoronto.ca/awards-category/financial-assistance/",
+				"note": "UTAPS, emergency grants and loans"
+			},
+			{
+				"label": "UTSU Food Bank",
+				"url": "https://www.utsu.ca/food-bank/",
+				"note": "Free, Fridays by appointment"
+			},
+			{
+				"label": "Your 2026-27 funding",
+				"url": "https://rhse.temertymedicine.utoronto.ca/temerty-medicine-harmonized-base-funding",
+				"note": "The HBFA amounts for this year"
+			},
+			{
+				"label": "SGS Financial Planner",
+				"url": "https://planningcalc.utoronto.ca/financialPlanner/#/",
+				"note": "A full yearly budget"
+			}
+		]
+	},
+	"sharing": {
+		"status": "coming-soon",
+		"comingSoonText": "Soon you will be able to send these numbers to the GRC anonymously. We will use them alongside the Finance and Living Survey to show what living in Toronto really costs. Nothing is sent from this page yet.",
+		"openText": "Send these numbers to the GRC. We use them alongside the Finance and Living Survey to show what living in Toronto really costs.",
+		"consent": "Share my program, campus, type of home and the amounts above with the GRC. No name, email or student number is sent.",
+		"privacyNote": "Your numbers go to a GRC Google Form. Only the Webmaster and the Data Analysts see the responses, and we report totals only. Nothing leaves this page unless you press Share.",
+		"thanks": "Thank you. Your numbers were sent to the GRC.",
+		"fallback": "We could not send your numbers. You can send them with our Google Form instead."
+	},
+	"sources": [
+		{
+			"title": "Living allowance",
+			"text": "The MSc or PhD living allowance for the year, divided by 12. It is the same for domestic and international students.",
+			"linkLabel": "2026–27 Temerty Faculty of Medicine Harmonized Base Funding Agreement",
+			"url": "https://physiology.utoronto.ca/2026-27-temerty-faculty-medicine-harmonized-base-funding-agreement"
+		},
+		{
+			"title": "Rent",
+			"text": "Average asking rents from U of T Off-Campus Housing Finder listings, with the CMHC average for tenants already in a lease shown for comparison.",
+			"linkLabel": "U of T Student Life: Rental costs in Toronto/GTA (April 7, 2026)",
+			"url": "https://www.studentlife.utoronto.ca/?p=746"
+		},
+		{
+			"title": "Other costs",
+			"text": "The low end of each U of T estimate. Books count for the fall and winter terms, and emergency savings once a year.",
+			"linkLabel": "U of T Student Life: Living costs in Toronto (April 7, 2026)",
+			"url": "https://www.studentlife.utoronto.ca/?p=747"
+		},
+		{
+			"title": "Food",
+			"text": "The cost of a basic healthy diet for one man living alone in Ontario, at 2024 prices. It leaves out restaurants, take-out and snacks.",
+			"linkLabel": "Public Health Ontario: Food Insecurity and Food Affordability in Ontario (April 2025)",
+			"url": "https://www.publichealthontario.ca/-/media/Documents/F/25/food-insecurity-food-affordability.pdf"
+		},
+		{
+			"title": "Transit",
+			"text": "The TTC post-secondary monthly pass.",
+			"linkLabel": "TTC fares",
+			"url": "https://www.ttc.ca/fares"
+		}
+	],
+	"planningNote": "A planning guide, not financial or tax advice. Your own numbers matter more than ours."
+}

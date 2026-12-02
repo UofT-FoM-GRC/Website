@@ -1,0 +1,39 @@
+---
+interface Props {
+	legend: string
+	/** Radio group name, which is also the calculator field it sets. */
+	name: string
+	options: { value: string; label: string }[]
+	/** Calculator method called with the picked value, such as pickHome. */
+	pick: string
+	/** Value picked when the page loads, if any. */
+	checked?: string
+}
+
+const { legend, name, options, pick, checked } = Astro.props
+---
+
+<!-- A row of pills built from real radio buttons, so nothing is picked until someone taps and arrow keys work. -->
+<fieldset class="m-0 min-w-0 border-0 p-0">
+	<legend class="mb-2.5 p-0 text-base leading-snug font-semibold text-[#13203A] dark:text-slate-100">{legend}</legend>
+	<div class="flex flex-wrap gap-2">
+		{
+			options.map((option) => (
+				<label class="inline-flex">
+					<input
+						type="radio"
+						name={name}
+						value={option.value}
+						checked={option.value === checked}
+						x-model={name}
+						x-on:change={`${pick}('${option.value}')`}
+						class="peer sr-only"
+					/>
+					<span class="inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-[#B8C3D6] bg-white px-[18px] text-base leading-tight font-semibold text-[#13203A] transition-colors peer-checked:border-[#1E3765] peer-checked:bg-[#1E3765] peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#0B6E8A] hover:border-[#0B6E8A] motion-reduce:transition-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:peer-checked:border-sky-300 dark:peer-checked:bg-sky-300 dark:peer-checked:text-slate-900 dark:peer-focus-visible:outline-sky-300">
+						{option.label}
+					</span>
+				</label>
+			))
+		}
+	</div>
+</fieldset>

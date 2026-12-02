@@ -24,8 +24,10 @@ const heroSocialLinks = [
 ]
 // Small buttons under the social links. A button with a link is filled in so it stands out;
 // a coming-soon button is lighter, shows a "Soon" tag and is not a link.
+// On phones they stack in one column, all the same width: about as wide as the tagline, or the widest label if longer.
+// From tablet width up they sit in one row.
 const pillClass =
-	'inline-flex min-h-10 items-center gap-2 rounded-lg border-[1.5px] px-4 py-2 text-[15px] leading-none font-semibold no-underline'
+	'flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border-[1.5px] px-4 py-2 text-[15px] leading-none font-semibold no-underline md:inline-flex md:min-h-10 md:w-auto'
 const linkedPill =
 	'border-[#1E3765] bg-[#1E3765] text-white transition-colors hover:bg-[#13203A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3765] motion-reduce:transition-none dark:border-white dark:bg-white dark:text-[#1E3765] dark:hover:bg-[#EEF2F8] dark:focus-visible:outline-white'
 const comingSoonPill =
@@ -97,10 +99,10 @@ const comingSoonPill =
 						<ul
 							data-highlights
 							aria-label="Highlights"
-							class="mt-1 flex flex-wrap justify-center gap-2.5 [text-shadow:none]"
+							class="mt-1 flex w-max max-w-full min-w-[13rem] flex-col gap-2.5 [text-shadow:none] md:w-auto md:min-w-0 md:flex-row md:flex-wrap md:justify-center"
 						>
 							{highlights.map((button) => (
-								<li>
+								<li class="flex">
 									{button.url && !button.comingSoon ? (
 										<a href={button.url} class:list={[pillClass, linkedPill]}>
 											{button.label}
