@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { calculatorSchema } from '../src/schemas'
 import {
+	allowanceHint,
 	barWidths,
 	changedAnswers,
 	formatBox,
@@ -26,9 +27,24 @@ const route = '/resources/stipend-calculator/'
 const fixture: CalculatorConfig = {
 	academicYear: '2026–27',
 	programs: [
-		{ id: 'msc', label: 'MSc', yearly: 30416.28, monthly: monthlyAmount(30416.28, 'year') },
-		{ id: 'phd', label: 'PhD', yearly: 33568.69, monthly: monthlyAmount(33568.69, 'year') }
+		{
+			id: 'msc',
+			label: 'MSc',
+			yearly: 30416.28,
+			monthly: monthlyAmount(30416.28, 'year'),
+			tuitionDomestic: 9982.39,
+			tuitionInternational: 35752.39
+		},
+		{
+			id: 'phd',
+			label: 'PhD',
+			yearly: 33568.69,
+			monthly: monthlyAmount(33568.69, 'year'),
+			tuitionDomestic: 8622.39,
+			tuitionInternational: 8622.39
+		}
 	],
+	uhip: 948,
 	campuses: [
 		{ id: 'stGeorge', label: 'St. George' },
 		{ id: 'mississauga', label: 'Mississauga' },
@@ -221,6 +237,14 @@ test('rent hint names both sources, and shared answers mark what the student cha
 	expect(url.origin + url.pathname).toBe('https://docs.google.com/forms/d/e/FORM_ID/viewform')
 	expect(url.searchParams.get('entry.11')).toBe('MSc')
 	expect(url.searchParams.get('entry.22')).toBe('1650')
+})
+
+test('the allowance hint explains the tuition and UHIP in the funding letter', () => {
+	expect(allowanceHint(fixture, '')).toBe('Pick your program to fill this in.')
+	const phd = allowanceHint(fixture, 'phd')
+	expect(phd).toContain('$33,568.69 a year, divided by 12.')
+	expect(phd).toContain('tuition and fees ($8,622.39), plus UHIP ($948) for international students')
+	expect(allowanceHint(fixture, 'msc')).toContain('tuition and fees ($9,982.39 domestic, $35,752.39 international)')
 })
 
 test('calculator starts blank, fills in from the picks and follows typing', async ({ page }) => {

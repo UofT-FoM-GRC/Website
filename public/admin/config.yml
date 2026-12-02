@@ -924,7 +924,34 @@ collections:
                           step: 0.01,
                           hint: 'From the Harmonized Base Funding Agreement, for example 30416.28. The page divides it by 12.'
                         }
+                      - {
+                          label: 'Tuition and Fees Each Year (Domestic)',
+                          name: tuitionDomestic,
+                          widget: number,
+                          value_type: float,
+                          min: 0,
+                          step: 0.01,
+                          hint: 'From the same agreement, for example 9982.39. It goes straight to U of T, so the page only names it in the living allowance hint.'
+                        }
+                      - {
+                          label: 'Tuition and Fees Each Year (International)',
+                          name: tuitionInternational,
+                          widget: number,
+                          value_type: float,
+                          min: 0,
+                          step: 0.01,
+                          hint: 'From the same agreement, for example 35752.39. It goes straight to U of T, so the page only names it in the living allowance hint.'
+                        }
                   - { label: PhD, name: phd, widget: object, fields: *calculator_program_fields }
+              - {
+                  label: UHIP Each Year,
+                  name: uhip,
+                  widget: number,
+                  value_type: float,
+                  min: 0,
+                  step: 0.01,
+                  hint: 'The yearly UHIP fee for international students, for example 948. The page only names it in the living allowance hint.'
+                }
               - {
                   label: Other Money Hint,
                   name: otherMoneyHint,

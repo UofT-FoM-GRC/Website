@@ -12,13 +12,18 @@
 		"programs": {
 			"msc": {
 				"label": "MSc",
-				"yearlyAllowance": 30416.28
+				"yearlyAllowance": 30416.28,
+				"tuitionDomestic": 9982.39,
+				"tuitionInternational": 35752.39
 			},
 			"phd": {
 				"label": "PhD",
-				"yearlyAllowance": 33568.69
+				"yearlyAllowance": 33568.69,
+				"tuitionDomestic": 8622.39,
+				"tuitionInternational": 8622.39
 			}
 		},
+		"uhip": 948,
 		"otherMoneyHint": "Award top-up, TA or RA work, help from family. If any of it is taxed, use what reaches your account."
 	},
 	"home": {
@@ -199,7 +204,7 @@
 	"sources": [
 		{
 			"title": "Living allowance",
-			"text": "The MSc or PhD living allowance for the year, divided by 12. It is the same for domestic and international students.",
+			"text": "The MSc or PhD living allowance for the year, divided by 12. It is the same for domestic and international students. Tuition, fees and UHIP are also part of your funding package, but they go straight to U of T, so the calculator leaves them out.",
 			"linkLabel": "2026–27 Temerty Faculty of Medicine Harmonized Base Funding Agreement",
 			"url": "https://physiology.utoronto.ca/2026-27-temerty-faculty-medicine-harmonized-base-funding-agreement"
 		},

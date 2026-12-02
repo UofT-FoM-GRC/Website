@@ -33,8 +33,11 @@ const config: CalculatorConfig = {
 		id,
 		label: funding.programs[id].label,
 		yearly: funding.programs[id].yearlyAllowance,
-		monthly: monthlyAmount(funding.programs[id].yearlyAllowance, 'year')
+		monthly: monthlyAmount(funding.programs[id].yearlyAllowance, 'year'),
+		tuitionDomestic: funding.programs[id].tuitionDomestic,
+		tuitionInternational: funding.programs[id].tuitionInternational
 	})),
+	uhip: funding.uhip,
 	campuses: calculatorCampuses.map((id) => ({ id, label: home.campuses[id] })),
 	startCampus: home.startCampus,
 	homes: calculatorHomes.map((id) => {

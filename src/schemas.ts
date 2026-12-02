@@ -461,7 +461,10 @@ const calculatorHomeSchema = z.object({
 })
 const calculatorProgramSchema = z.object({
 	label: requiredStringSchema,
-	yearlyAllowance: z.number().positive('Enter the yearly living allowance.').max(100_000)
+	yearlyAllowance: z.number().positive('Enter the yearly living allowance.').max(100_000),
+	// Paid to U of T, not to the student. The allowance hint names them so the funding letter's total adds up.
+	tuitionDomestic: z.number().min(0).max(100_000),
+	tuitionInternational: z.number().min(0).max(100_000)
 })
 const calculatorCostSchema = z.object({
 	label: requiredStringSchema,
@@ -494,6 +497,7 @@ export const calculatorSchema = z
 		band: pageBandSchema,
 		funding: z.object({
 			programs: z.object({ msc: calculatorProgramSchema, phd: calculatorProgramSchema }),
+			uhip: z.number().min(0).max(10_000),
 			otherMoneyHint: requiredStringSchema
 		}),
 		home: z.object({
