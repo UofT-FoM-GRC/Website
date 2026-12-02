@@ -113,6 +113,90 @@ export const cmsFieldContract: Record<string, FieldShape> = {
 		blog: { band: { label: 'string', title: 'string', description: 'text', image: 'image', imageAlt: 'string' } },
 		contact: { band: { label: 'string', title: 'string', description: 'text', image: 'image', imageAlt: 'string' } }
 	},
+	calculator: {
+		academicYear: 'string',
+		lastChecked: 'datetime',
+		band: { label: 'string', title: 'string', description: 'text', image: 'image', imageAlt: 'string' },
+		funding: {
+			programs: {
+				msc: { label: 'string', yearlyAllowance: 'number' },
+				phd: { label: 'string', yearlyAllowance: 'number' }
+			},
+			otherMoneyHint: 'text'
+		},
+		home: {
+			campuses: { stGeorge: 'string', mississauga: 'string', scarborough: 'string' },
+			startCampus: 'select',
+			rentSource: 'string',
+			comparisonSource: 'string',
+			types: {
+				room: {
+					label: 'string',
+					rent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					comparisonRent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					note: 'string'
+				},
+				studio: {
+					label: 'string',
+					rent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					comparisonRent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					note: 'string'
+				},
+				oneBedroom: {
+					label: 'string',
+					rent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					comparisonRent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					note: 'string'
+				},
+				family: {
+					label: 'string',
+					rent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					comparisonRent: { stGeorge: 'number', mississauga: 'number', scarborough: 'number' },
+					note: 'string'
+				}
+			}
+		},
+		costsIntro: 'text',
+		costs: {
+			label: 'string',
+			amount: 'number',
+			per: 'select',
+			group: 'select',
+			hint: 'string',
+			startsAtZeroFor: 'select'
+		},
+		result: {
+			showSurveyLine: 'boolean',
+			helpHeadingShort: 'string',
+			helpHeadingCovered: 'string',
+			helpLinks: { label: 'string', url: 'string', note: 'string' }
+		},
+		sharing: {
+			status: 'select',
+			comingSoonText: 'text',
+			openText: 'text',
+			consent: 'text',
+			privacyNote: 'text',
+			thanks: 'string',
+			fallback: 'string',
+			formId: 'string',
+			entries: {
+				academicYear: 'string',
+				program: 'string',
+				campus: 'string',
+				home: 'string',
+				allowance: 'string',
+				otherMoney: 'string',
+				rent: 'string',
+				otherCosts: 'string',
+				result: 'string',
+				everyCost: 'string',
+				changed: 'string'
+			}
+		},
+		sources: { title: 'string', text: 'text', linkLabel: 'string', url: 'string' },
+		planningNote: 'string'
+	},
 	navigation: {
 		brand: 'string',
 		links: { label: 'string', url: 'string', comingSoon: 'boolean' },

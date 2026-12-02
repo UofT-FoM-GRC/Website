@@ -3,6 +3,7 @@ import { defineCollection } from 'astro:content'
 import {
 	announcementsSchema,
 	blogSchema,
+	calculatorSchema,
 	homepageSchema,
 	navigationSchema,
 	pagesSchema,
@@ -51,5 +52,10 @@ const announcements = defineCollection({
 	schema: announcementsSchema
 })
 
+const calculator = defineCollection({
+	loader: glob({ pattern: 'stipend-calculator.json', base: './src/data' }),
+	schema: calculatorSchema
+})
+
 // Export the collections; Astro will automatically register them
-export const collections = { blog, resources, homepage, team, navigation, site, pages, announcements }
+export const collections = { blog, resources, homepage, team, navigation, site, pages, announcements, calculator }

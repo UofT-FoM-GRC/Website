@@ -1,0 +1,28 @@
+---
+interface Props {
+	/** Shown in the circle beside the heading; the heading alone is read out. */
+	number: number
+	/** Id of the step heading; the section is labelled by it, and the phone bottom bar can jump to it. */
+	id: string
+	title: string
+}
+
+const { number, id, title } = Astro.props
+---
+
+<!-- One numbered step of the stipend calculator. -->
+<section
+	aria-labelledby={id}
+	class="flex flex-col gap-5 rounded-2xl border border-[#D6DDE9] bg-white p-5 sm:p-7 dark:border-slate-700 dark:bg-slate-800"
+>
+	<div class="flex items-center gap-3.5">
+		<span
+			aria-hidden="true"
+			class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1E3765] text-lg leading-none font-bold text-white dark:bg-sky-300 dark:text-slate-900"
+		>
+			{number}
+		</span>
+		<h2 id={id} class="scroll-mt-24 text-2xl leading-tight font-bold text-[#1E3765] dark:text-slate-100">{title}</h2>
+	</div>
+	<slot />
+</section>

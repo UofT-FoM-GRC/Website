@@ -1,0 +1,35 @@
+---
+interface Props {
+	headingShort: string
+	headingCovered: string
+	links: { label: string; url: string; note?: string }[]
+}
+
+const { headingShort, headingCovered, links } = Astro.props
+---
+
+<!-- Help links under the result. The heading changes with the result. -->
+<section
+	aria-labelledby="help-heading"
+	class="flex flex-col gap-3 rounded-2xl border border-[#D6DDE9] bg-white p-6 dark:border-slate-700 dark:bg-slate-800"
+>
+	<h2 id="help-heading" class="text-xl leading-snug font-bold text-[#13203A] dark:text-slate-100">
+		<span x-show="!ready || summary.short">{headingShort}</span>
+		<span x-show="ready && !summary.short" x-cloak>{headingCovered}</span>
+	</h2>
+	<ul class="m-0 flex list-none flex-col gap-3 p-0">
+		{
+			links.map((link) => (
+				<li class="flex flex-col gap-0.5">
+					<a
+						href={link.url}
+						class="text-base leading-snug font-semibold text-[#0B6E8A] underline-offset-[3px] hover:text-[#1E3765] dark:text-sky-300 dark:hover:text-sky-200"
+					>
+						{link.label}
+					</a>
+					{link.note && <span class="text-sm leading-snug text-[#4B5872] dark:text-slate-400">{link.note}</span>}
+				</li>
+			))
+		}
+	</ul>
+</section>

@@ -10,6 +10,11 @@
 	},
 	"highlights": [
 		{
+			"label": "Stipend calculator",
+			"comingSoon": false,
+			"url": "/resources/stipend-calculator/"
+		},
+		{
 			"label": "2025-26 survey results",
 			"comingSoon": false,
 			"url": "/survey/2025-26"

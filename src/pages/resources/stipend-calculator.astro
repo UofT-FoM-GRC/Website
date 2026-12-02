@@ -1,0 +1,218 @@
+---
+import { getEntry } from 'astro:content'
+import { Icon } from 'astro-icon/components'
+import CalcChoices from '../../components/calculator/CalcChoices.astro'
+import CalcHelp from '../../components/calculator/CalcHelp.astro'
+import CalcMoneyField from '../../components/calculator/CalcMoneyField.astro'
+import CalcResult from '../../components/calculator/CalcResult.astro'
+import CalcShare from '../../components/calculator/CalcShare.astro'
+import CalcSources from '../../components/calculator/CalcSources.astro'
+import CalcStep from '../../components/calculator/CalcStep.astro'
+import PageBand from '../../components/PageBand.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { calculatorCampuses, calculatorHomes } from '../../schemas'
+import {
+	costId,
+	formatBox,
+	formatDollars,
+	monthlyAmount,
+	startingCost,
+	type CalculatorConfig,
+	type CampusId
+} from '../../utils/stipendCalculator'
+
+const [calculator, team] = await Promise.all([getEntry('calculator', 'stipend-calculator'), getEntry('team', 'team')])
+if (!calculator || !team) throw new Error('Missing stipend calculator or team content')
+const { academicYear, lastChecked, band, funding, home, costsIntro, costs, result, sharing, sources, planningNote } =
+	calculator.data
+
+// Everything the browser needs, worked out once here from the site editor's numbers.
+const config: CalculatorConfig = {
+	academicYear,
+	programs: (['msc', 'phd'] as const).map((id) => ({
+		id,
+		label: funding.programs[id].label,
+		yearly: funding.programs[id].yearlyAllowance,
+		monthly: monthlyAmount(funding.programs[id].yearlyAllowance, 'year')
+	})),
+	campuses: calculatorCampuses.map((id) => ({ id, label: home.campuses[id] })),
+	startCampus: home.startCampus,
+	homes: calculatorHomes.map((id) => {
+		const type = home.types[id]
+		const comparisonRent = Object.fromEntries(
+			Object.entries(type.comparisonRent).filter(([, rent]) => rent !== undefined)
+		) as Partial<Record<CampusId, number>>
+		return { id, label: type.label, rent: type.rent, comparisonRent, note: type.note }
+	}),
+	rentSource: home.rentSource,
+	comparisonSource: home.comparisonSource,
+	costs: costs.map((cost) => ({
+		id: costId(cost.label),
+		label: cost.label,
+		monthly: monthlyAmount(cost.amount, cost.per),
+		group: cost.group,
+		hint: cost.hint,
+		zeroFor: cost.startsAtZeroFor
+	})),
+	sharing: { status: sharing.status, formId: sharing.formId, entries: sharing.entries }
+}
+// Keep "</script>" in any editor text from closing the data block early.
+const configJson = JSON.stringify(config).replace(/</g, '\\u003c')
+
+const startingOtherCosts = formatDollars(config.costs.reduce((sum, cost) => sum + startingCost(cost, ''), 0))
+const checkedOn = new Date(`${lastChecked}T12:00:00Z`).toLocaleDateString('en-CA', {
+	month: 'long',
+	day: 'numeric',
+	year: 'numeric',
+	timeZone: 'UTC'
+})
+const { surveyFigure } = team.data.about
+const survey = result.showSurveyLine && surveyFigure.show ? surveyFigure : undefined
+---
+
+<BaseLayout title={`${band.label} | Graduate Representation Committee`} description={band.description}>
+	<main id="main-content" data-pagefind-body class="bg-[#F4F6FA] dark:bg-slate-900">
+		<PageBand {...band} />
+
+		<div
+			x-data="stipendCalculator"
+			x-on:focusin="focusIn($event)"
+			x-on:focusout="focusOut()"
+			class="mx-auto flex max-w-[1100px] flex-col gap-12 px-5 py-10 md:px-6 md:py-14"
+		>
+			<script is:inline type="application/json" data-calculator-config set:html={configJson} />
+
+			<!-- Steps on the left and the result on the right on wide screens; one column, steps first, on phones. -->
+			<div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
+				<div class="flex min-w-0 flex-col gap-6 lg:col-start-1 lg:row-start-1">
+					<CalcStep number={1} id="step-funding" title="Your funding">
+						<CalcChoices
+							legend="Your program"
+							name="program"
+							pick="pickProgram"
+							options={config.programs.map(({ id, label }) => ({ value: id, label }))}
+						/>
+						<div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+							<CalcMoneyField
+								id="calc-allowance"
+								label="Living allowance each month"
+								model="allowance"
+								hint="Pick your program to fill this in."
+								hintModel="allowanceHint"
+							/>
+							<CalcMoneyField
+								id="calc-other-money"
+								label="Other money each month"
+								model="otherMoney"
+								value="0"
+								hint={funding.otherMoneyHint}
+							/>
+						</div>
+					</CalcStep>
+
+					<CalcStep number={2} id="step-home" title="Your home">
+						<CalcChoices
+							legend="Type of home"
+							name="home"
+							pick="pickHome"
+							options={config.homes.map(({ id, label }) => ({ value: id, label }))}
+						/>
+						<CalcChoices
+							legend="Closest campus"
+							name="campus"
+							pick="pickCampus"
+							checked={config.startCampus}
+							options={config.campuses.map(({ id, label }) => ({ value: id, label }))}
+						/>
+						<div class="max-w-[420px]">
+							<CalcMoneyField
+								id="calc-rent"
+								label="Your rent each month"
+								model="rent"
+								hint="Pick a type of home to fill in a typical rent."
+								hintModel="rentHint"
+							/>
+						</div>
+					</CalcStep>
+
+					<CalcStep number={3} id="step-costs" title="Other monthly costs">
+						<p class="m-0 text-[17px] leading-normal text-[#4B5872] dark:text-slate-300">{costsIntro}</p>
+						<!-- Folded on phones so the page stays short; open on wide screens. -->
+						<details
+							data-costs
+							class="group"
+							x-init="if (window.matchMedia('(min-width: 1024px)').matches) $el.open = true"
+						>
+							<summary
+								class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-[#D6DDE9] bg-[#F8FAFD] px-4 py-2.5 text-base text-[#13203A] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#0B6E8A] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 [&::-webkit-details-marker]:hidden"
+							>
+								<span>
+									<span class="font-semibold">{config.costs.length} costs</span> ·
+									<span x-text="otherCostsTotal + ' a month'">{startingOtherCosts} a month</span>
+								</span>
+								<span class="inline-flex items-center gap-1 font-semibold text-[#0B6E8A] dark:text-sky-300">
+									<span class="group-open:hidden">Change these</span>
+									<span class="hidden group-open:inline">Hide</span>
+									<Icon
+										name="mdi:chevron-down"
+										class="h-5 w-5 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+										aria-hidden="true"
+									/>
+								</span>
+							</summary>
+							<div class="mt-5 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+								{
+									config.costs.map((cost, index) => (
+										<CalcMoneyField
+											id={`calc-${cost.id}`}
+											label={cost.label}
+											model={`costValues[${index}]`}
+											value={formatBox(startingCost(cost, ''))}
+											hint={cost.hint}
+										/>
+									))
+								}
+							</div>
+						</details>
+					</CalcStep>
+				</div>
+
+				<div class="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+					<div class="lg:sticky lg:top-24">
+						<CalcResult academicYear={academicYear} lastChecked={checkedOn} survey={survey} />
+					</div>
+				</div>
+
+				<div class="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 lg:col-start-1 lg:row-start-2">
+					<CalcHelp
+						headingShort={result.helpHeadingShort}
+						headingCovered={result.helpHeadingCovered}
+						links={result.helpLinks}
+					/>
+					<CalcShare {...sharing} />
+				</div>
+			</div>
+
+			<CalcSources sources={sources} note={planningNote} />
+
+			<!-- Phones: the result follows you at the bottom of the screen, and steps aside for the keyboard. -->
+			<div
+				data-result-bar
+				x-show="!typing && !resultInView"
+				style="display: none"
+				class="fixed inset-x-0 bottom-0 z-40 border-t border-[#D6DDE9] bg-white/95 px-5 py-2 shadow-[0_-4px_16px_rgb(19_32_58/0.12)] backdrop-blur lg:hidden dark:border-slate-700 dark:bg-slate-900/95"
+			>
+				<a
+					href="#step-funding"
+					x-bind:href="ready ? '#calculator-result' : '#step-funding'"
+					class="flex min-h-11 items-center justify-between gap-3 text-base font-semibold text-[#1E3765] no-underline dark:text-slate-100"
+				>
+					<span x-text="ready ? barText : 'Pick your program and home to see your result'">
+						Pick your program and home to see your result
+					</span>
+					<Icon name="mdi:arrow-down" class="h-5 w-5 shrink-0 text-[#0B6E8A] dark:text-sky-300" aria-hidden="true" />
+				</a>
+			</div>
+		</div>
+	</main>
+</BaseLayout>

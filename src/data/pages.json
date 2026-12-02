@@ -36,9 +36,11 @@
 		],
 		"updates": [
 			{
-				"kind": "coming-soon",
+				"kind": "new",
+				"tag": "Funding",
 				"title": "Stipend calculator",
-				"description": "Compare your stipend with Toronto costs."
+				"description": "Compare your stipend with Toronto costs.",
+				"url": "/resources/stipend-calculator/"
 			},
 			{
 				"kind": "coming-soon",
