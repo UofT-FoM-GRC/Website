@@ -6,6 +6,13 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 1
+    ignore:
+      # The CMS editor's version is pinned in public/admin/index.html, public/admin/config.yml and
+      # tests/cms-config.spec.ts, so it has to be upgraded by hand and checked in /admin.
+      - dependency-name: '@sveltia/cms'
+      # @astrojs/check (pnpm check) supports TypeScript 5 and 6 only.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       dependencies:
         patterns:
