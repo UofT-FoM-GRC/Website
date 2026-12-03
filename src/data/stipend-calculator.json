@@ -166,7 +166,7 @@
 		}
 	],
 	"result": {
-		"showSurveyLine": true,
+		"showSurveyLine": false,
 		"helpHeadingShort": "If you are coming up short",
 		"helpHeadingCovered": "Plan the rest of your year",
 		"helpLinks": [
